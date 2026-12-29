@@ -70,6 +70,31 @@ h1{font-size:clamp(56px,7.6vw,104px);line-height:.95;letter-spacing:-.03em}
 .two strong{display:block;font-weight:600}
 .two li span{color:var(--soft)}
 
+/* Skill radar */
+.radar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start;margin-top:clamp(48px,6vw,80px)}
+.radar svg{display:block;width:100%;height:auto;overflow:visible}
+.radar h3{font-size:32px;margin-bottom:14px}
+.radar p{max-width:52ch;text-wrap:pretty;margin-bottom:24px}
+.ring{fill:none;stroke:#a9d9d1}
+.area{fill:var(--teal);fill-opacity:.45;transition:fill-opacity .6s 1.3s}
+.edge{fill:none;stroke:var(--deep);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;transition:stroke-dashoffset 1.5s ease-in-out}
+.pt{cursor:pointer}
+.pt circle{fill:var(--deep);stroke:var(--aqua);stroke-width:2;transform-box:fill-box;transform-origin:center;transition:transform .3s calc(var(--i)*.24s),fill .2s}
+.pt text{font-size:17px;fill:var(--ink)}
+.pt.on circle{fill:var(--mango);stroke:var(--ink);transform:scale(1.25)}
+.pt.on text{font-weight:700}
+.wait .area{fill-opacity:0}
+.wait .edge{stroke-dashoffset:1}
+.wait .pt circle{transform:scale(0)}
+.radar details{border-top:1px solid #a9d9d1}
+.radar summary{display:flex;justify-content:space-between;gap:16px;padding:11px 0;cursor:pointer;list-style:none}
+.radar summary::-webkit-details-marker{display:none}
+.radar summary:hover{text-decoration:underline;text-underline-offset:.25em}
+.radar summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.radar details[open] summary{font-weight:700}
+.radar details ul{padding:0 40px 16px 0;color:var(--soft)}
+.radar details li+li{margin-top:6px}
+
 /* Beyond work */
 .life{background:var(--deep);color:#fff}
 .life .cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px}
@@ -91,17 +116,19 @@ header{min-height:0;padding-bottom:0}
 .hello{width:auto;margin:0 calc(-1*var(--gut));padding:36px var(--gut) 48px;background:var(--warm)}
 .hello .intro{max-width:60ch}
 .btn:hover{background:var(--aqua);border-color:var(--ink)}
-.job{grid-template-columns:minmax(0,1fr)}
+.job,.radar{grid-template-columns:minmax(0,1fr)}
+.radar svg{max-width:580px;margin:auto}
 footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:680px){
 nav{gap:0 22px;padding-top:10px}
 .cols,.two{grid-template-columns:minmax(0,1fr)}
 .res ul{gap:36px 20px}
+.pt text{font-size:21px}
 .life .cols{grid-template-columns:minmax(0,1fr);gap:28px}
 footer dl>div{grid-template-columns:minmax(0,1fr);gap:2px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.radar *{transition:none!important}}
 @media print{nav,.acts{display:none}header{min-height:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}section,footer{padding-block:28px}.job,li{break-inside:avoid}}
 </style>
 </head>
@@ -127,10 +154,10 @@ footer dl>div{grid-template-columns:minmax(0,1fr);gap:2px}
 <section class="res" aria-labelledby="r">
   <h2 id="r">Results I have helped deliver</h2>
   <ul>
-    <li><b>+14 pts</b><p>Employee engagement score, over 18 months <span>DBS Bank</span></p></li>
-    <li><b>−22%</b><p>Time-to-hire, after a redesign of graduate recruitment <span>DBS Bank</span></p></li>
-    <li><b>450</b><p>Singapore staff, up from 200, supported with onboarding and career pathways <span>Grab</span></p></li>
-    <li><b>120</b><p>People managers on a leadership programme I co-designed <span>Grab</span></p></li>
+    <li><b role="img" aria-label="Up 14 points" data-to="14" data-pre="+" data-post=" pts">+14 pts</b><p>Employee engagement score, over 18 months <span>DBS Bank</span></p></li>
+    <li><b role="img" aria-label="Down 22 percent" data-to="22" data-pre="−" data-post="%">−22%</b><p>Time-to-hire, after a redesign of graduate recruitment <span>DBS Bank</span></p></li>
+    <li><b role="img" aria-label="450" data-to="450">450</b><p>Singapore staff, up from 200, supported with onboarding and career pathways <span>Grab</span></p></li>
+    <li><b role="img" aria-label="120" data-to="120">120</b><p>People managers on a leadership programme I co-designed <span>Grab</span></p></li>
   </ul>
 </section>
 
@@ -181,6 +208,38 @@ footer dl>div{grid-template-columns:minmax(0,1fr);gap:2px}
     <div><h3>Working style</h3><ul><li>Stakeholder management</li><li>Facilitation and training</li><li>Change management</li><li>Executive communication</li><li>Coaching</li><li>Data analysis</li></ul></div>
     <div><h3>Tools</h3><ul><li>Workday HRIS</li><li>SAP SuccessFactors</li><li>Taleo and Greenhouse</li><li>Power BI (basic)</li><li>Microsoft 365</li><li>DocuSign</li></ul></div>
   </div>
+  <div class="radar" id="radar">
+    <svg viewBox="-12 20 544 400" role="img" aria-label="Radar chart of pieces of work by skill: Talent and recruitment 4, Leadership and training 4, Performance and pay 2, Engagement and wellbeing 3, Change and systems 3, Relations and compliance 2.">
+      <polygon class="ring" points="260,182.5 292.5,201.2 292.5,238.8 260,257.5 227.5,238.8 227.5,201.2"/>
+      <polygon class="ring" points="260,145 325,182.5 325,257.5 260,295 195,257.5 195,182.5"/>
+      <polygon class="ring" points="260,107.5 357.4,163.8 357.4,276.2 260,332.5 162.6,276.2 162.6,163.8"/>
+      <polygon class="ring" points="260,70 389.9,145 389.9,295 260,370 130.1,295 130.1,145"/>
+      <line class="ring" x1="260" y1="220" x2="260" y2="70"/>
+      <line class="ring" x1="260" y1="220" x2="389.9" y2="145"/>
+      <line class="ring" x1="260" y1="220" x2="389.9" y2="295"/>
+      <line class="ring" x1="260" y1="220" x2="260" y2="370"/>
+      <line class="ring" x1="260" y1="220" x2="130.1" y2="295"/>
+      <line class="ring" x1="260" y1="220" x2="130.1" y2="145"/>
+      <path class="area" d="M260 70L389.9 145L325 257.5L260 332.5L162.6 276.2L195 182.5Z"/>
+      <path class="edge" pathLength="1" d="M260 70L389.9 145L325 257.5L260 332.5L162.6 276.2L195 182.5Z"/>
+      <g class="pt on" style="--i:0"><circle cx="260" cy="70" r="8"/><text x="260" y="48" text-anchor="middle"><tspan x="260" dy="0">Talent and recruitment</tspan></text></g>
+      <g class="pt" style="--i:1"><circle cx="389.9" cy="145" r="8"/><text x="404" y="134" text-anchor="start"><tspan x="404" dy="0">Leadership</tspan><tspan x="404" dy="1.15em">and training</tspan></text></g>
+      <g class="pt" style="--i:2"><circle cx="325" cy="257.5" r="8"/><text x="404" y="296" text-anchor="start"><tspan x="404" dy="0">Performance</tspan><tspan x="404" dy="1.15em">and pay</tspan></text></g>
+      <g class="pt" style="--i:3"><circle cx="260" cy="332.5" r="8"/><text x="260" y="404" text-anchor="middle"><tspan x="260" dy="0">Engagement and wellbeing</tspan></text></g>
+      <g class="pt" style="--i:4"><circle cx="162.6" cy="276.2" r="8"/><text x="116" y="296" text-anchor="end"><tspan x="116" dy="0">Change</tspan><tspan x="116" dy="1.15em">and systems</tspan></text></g>
+      <g class="pt" style="--i:5"><circle cx="195" cy="182.5" r="8"/><text x="116" y="134" text-anchor="end"><tspan x="116" dy="0">Relations and</tspan><tspan x="116" dy="1.15em">compliance</tspan></text></g>
+    </svg>
+    <div>
+      <h3>Skills in practice</h3>
+      <p>Each ring is one piece of work from the Experience section that used the skill. Some work counts towards more than one skill. Choose a skill to see what is behind it.</p>
+      <details name="skill" open><summary>Talent and recruitment <b>4</b></summary><ul><li>Talent planning with four divisions, DBS Bank</li><li>Graduate recruitment redesign, DBS Bank</li><li>Onboarding and career pathways for a growing team, Grab</li><li>End-to-end recruitment for mid-management and professional roles, Prudential</li></ul></details>
+      <details name="skill"><summary>Leadership and training <b>4</b></summary><ul><li>Leadership development with four divisions, DBS Bank</li><li>Quarterly leadership workshops, DBS Bank</li><li>Manager Effectiveness Programme, Grab</li><li>Workday training for 30 HR and finance users, Grab</li></ul></details>
+      <details name="skill"><summary>Performance and pay <b>2</b></summary><ul><li>Performance management with four divisions, DBS Bank</li><li>Annual reviews and salary benchmarking for more than 800 employees, Prudential</li></ul></details>
+      <details name="skill"><summary>Engagement and wellbeing <b>3</b></summary><ul><li>Bank-wide employee experience initiative, DBS Bank</li><li>Workshops on psychological safety and inclusive management, DBS Bank</li><li>Wellbeing support during two restructuring exercises, DBS Bank</li></ul></details>
+      <details name="skill"><summary>Change and systems <b>3</b></summary><ul><li>Graduate recruitment redesign, DBS Bank</li><li>HR side of two restructuring exercises, DBS Bank</li><li>Workday implementation for the Singapore entity, Grab</li></ul></details>
+      <details name="skill"><summary>Relations and compliance <b>2</b></summary><ul><li>Employee relations cases across Singapore and Malaysia, Grab</li><li>Ministry of Manpower reporting and Employment Act compliance, Prudential</li></ul></details>
+    </div>
+  </div>
 </section>
 
 <section class="two">
@@ -224,5 +283,49 @@ footer dl>div{grid-template-columns:minmax(0,1fr);gap:2px}
     </dl>
   </div>
 </footer>
+<script>
+(function(){
+  var radar=document.getElementById('radar'),
+      points=[].slice.call(radar.querySelectorAll('.pt')),
+      skills=[].slice.call(radar.querySelectorAll('details'));
+
+  // Radar and list stay in step: open a skill, or click its point on the chart
+  skills.forEach(function(d,i){
+    d.addEventListener('toggle',function(){
+      if(d.open)skills.forEach(function(o){if(o!==d)o.open=false});
+      points[i].classList.toggle('on',d.open);
+    });
+    points[i].addEventListener('click',function(){d.open=true});
+  });
+
+  // Animations: skipped for people who ask for less motion
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var stats=[].slice.call(document.querySelectorAll('[data-to]')),printing=false;
+  function show(el,n){el.textContent=(el.dataset.pre||'')+n+(el.dataset.post||'')}
+  function count(el){
+    var to=+el.dataset.to,start;
+    requestAnimationFrame(function step(now){
+      if(printing)return show(el,to);
+      start=start||now;
+      var p=Math.min((now-start)/1600,1);
+      show(el,Math.round(to*(1-Math.pow(1-p,3))));
+      if(p<1)requestAnimationFrame(step);
+    });
+  }
+  function once(el,amount,run){
+    new IntersectionObserver(function(entries,io){
+      if(entries.some(function(e){return e.isIntersecting})){io.disconnect();run()}
+    },{threshold:amount}).observe(el);
+  }
+  stats.forEach(function(el){show(el,0);once(el,.6,function(){count(el)})});
+  radar.classList.add('wait');
+  once(radar.querySelector('svg'),.4,function(){radar.classList.remove('wait')});
+  addEventListener('beforeprint',function(){
+    printing=true;
+    stats.forEach(function(el){show(el,el.dataset.to)});
+    radar.classList.remove('wait');
+  });
+})();
+</script>
 </body>
 </html>
